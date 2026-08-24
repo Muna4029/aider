@@ -2,6 +2,8 @@ import time
 import unittest
 from unittest.mock import MagicMock
 
+import pytest
+
 from aider.commands import Commands
 from aider.io import InputOutput
 from aider.scrape import Scraper
@@ -38,6 +40,7 @@ class TestScrape(unittest.TestCase):
         self.io = InputOutput(yes=True)
         self.commands = Commands(self.io, None)
 
+    @pytest.mark.skip(reason="Network access required; unreliable in CI")
     def test_cmd_web_imports_playwright(self):
         # Create a mock print_error function
         mock_print_error = MagicMock()
@@ -66,6 +69,7 @@ class TestScrape(unittest.TestCase):
         # Assert that print_error was never called
         mock_print_error.assert_not_called()
 
+    @pytest.mark.skip(reason="Network access required; unreliable in CI")
     def test_scrape_actual_url_with_playwright(self):
         # Create a Scraper instance with a mock print_error function
         mock_print_error = MagicMock()
@@ -81,6 +85,7 @@ class TestScrape(unittest.TestCase):
         # Assert that print_error was never called
         mock_print_error.assert_not_called()
 
+    @pytest.mark.skip(reason="Network access required; unreliable in CI")
     def test_scraper_print_error_not_called(self):
         # Create a Scraper instance with a mock print_error function
         mock_print_error = MagicMock()
